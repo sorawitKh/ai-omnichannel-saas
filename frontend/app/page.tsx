@@ -1,69 +1,208 @@
+"use client";
+import {
+  AppBar,
+  Box,
+  Typography,
+  Avatar,
+  Container,
+  Drawer,
+  Grid,
+  IconButton,
+  List,
+  ListItem,
+  ListItemButton,
+  ListItemText,
+  Stack,
+} from "@mui/material";
+import Link from "next/link";
+import ButtonBlue from "./components/SHARED/ButtonBlue";
 import Image from "next/image";
+import ArrowRightAltIcon from "@mui/icons-material/ArrowRightAlt";
+import { BRANDS, HEAD_LINK } from "./constant/home";
+import { useState } from "react";
+import MenuIcon from "@mui/icons-material/Menu";
 
 export default function Home() {
+  const [open, setOpen] = useState(false);
+
+  const toggleDrawer = (newOpen: boolean) => () => {
+    setOpen(newOpen);
+  };
+
+  const DrawerList = (
+    <Box sx={{ width: 250 }} role='presentation' onClick={toggleDrawer(false)}>
+      <List>
+        {HEAD_LINK.map((val) => {
+          return (
+            <ListItem key={val.id} disablePadding>
+              <ListItemButton>
+                <Link href={val.url} key={val.id}>
+                  <ListItemText
+                    className='text-[#464555] text-[14px]'
+                    primary={val.title}
+                  />
+                </Link>
+              </ListItemButton>
+            </ListItem>
+          );
+        })}
+      </List>
+    </Box>
+  );
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <Box>
+      <AppBar
+        className='h-16 bg-white flex justify-center p-6'
+        position='static'
+        elevation={1}
+      >
+        <Box className='w-full flex justify-between'>
+          <Box className='flex items-center gap-4'>
+            <IconButton
+              size='large'
+              edge='start'
+              aria-label='menu'
+              sx={{ color: "#4F46E5" }}
+              onClick={toggleDrawer(true)}
+              className='flex md:hidden'
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+              <MenuIcon />
+            </IconButton>
+            <Box className='hidden md:flex bg-[#4F46E5] w-8 h-8 rounded-lg items-center justify-center'>
+              <Typography className='text-[18px]'>A</Typography>
+            </Box>
+            <Typography className='text-black text-[18px] font-bold hidden sm:flex'>
+              AI Omnichannel
+            </Typography>
+            <Stack className='hidden md:flex' direction={"row"} spacing={2}>
+              {HEAD_LINK.map((val) => {
+                return (
+                  <Link href={val.url} key={val.id}>
+                    <Typography className='text-[#464555] text-[14px]'>
+                      {val.title}
+                    </Typography>
+                  </Link>
+                );
+              })}
+            </Stack>
+          </Box>
+          <Box className='flex items-center gap-4'>
+            <Link href={"/"} className='hidden md:flex'>
+              <Typography className='text-[#464555] text-[14px]'>
+                Login
+              </Typography>
+            </Link>
+            <ButtonBlue
+              background='#4F46E5'
+              text='Start Free Trail'
+              height='34px'
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <IconButton sx={{ p: 0 }}>
+              <Avatar
+                alt='Remy Sharp'
+                sx={{ bgcolor: "#3525CD" }}
+                src='/assets/images/personIcon.png'
+                slotProps={{
+                  img: { className: "w-[18px] h-[18px]" },
+                }}
+              />
+            </IconButton>
+          </Box>
+        </Box>
+
+        <Drawer open={open} onClose={toggleDrawer(false)}>
+          {DrawerList}
+        </Drawer>
+      </AppBar>
+
+      <Container
+        className='bg-[#E0E7FF]/30 flex flex-col items-center'
+        sx={{ background: "red", pt: "32px" }}
+        maxWidth='xl'
+      >
+        <Box className='flex gap-2 bg-white items-center justify-center p-1 rounded-2xl w-fit pl-5 pr-5'>
+          <Image
+            src='/assets/images/flashIcon.png'
+            alt='flashIcon'
+            width={"13"}
+            height={"13"}
+          />
+          <Typography className='text-[12px] text-[#3525CD]'>
+            DESIGNED FOR THAI AESTHETIC CLINICS & MODERN RETAILERS
+          </Typography>
+        </Box>
+        <Box sx={{ mt: "24px" }}>
+          <Typography className='sm:text-[34px] lg:text-[44px] text-[32px] font-bold'>
+            Turn Every LINE & Facebook Inquiry Into
+          </Typography>
+          <Typography className='sm:text-[32px] lg:text-[44px] text-[30px] font-bold md:text-center'>
+            <span className='text-[#3525CD]'>Booked Clinic Patients</span> with
+            24/7 AI
+          </Typography>
+        </Box>
+        <Box sx={{ mt: "20px" }}>
+          <Typography className='text-[15px] text-[#464555]'>
+            Automate Thai polite consultations (ค่ะ/ครับ), clinical protocol
+            guardrails, and Google/Wongnai
+          </Typography>
+          <Typography className='text-[15px] text-[#464555] md:text-center'>
+            review replies in real time with zero hallucinations.
+          </Typography>
+        </Box>
+        <Box sx={{ mt: "32px" }}>
+          <ButtonBlue
+            endIcon={<ArrowRightAltIcon />}
+            background='#4F46E5'
+            text='Start 14-Day Free Trial'
+            height='48px'
+          />
+          <Typography className='text-[#464555] text-[10px] mt-2'>
+            No credit card required • 5-min LINE OA setup
+          </Typography>
+        </Box>
+        <Box sx={{ mt: "88px" }}>
+          <Stack
+            direction={"row"}
+            sx={{
+              justifyContent: "center",
+              alignItems: "center",
+              mb: "24px",
+            }}
           >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            <Typography className='text-[12px] text-[#464555]'>
+              TRUSTED BY 450+ AESTHETIC CLINICS ACROSS BANGKOK, CHIANG MAI &
+              PHUKET
+            </Typography>
+          </Stack>
+
+          <Grid
+            container
+            spacing={2}
+            sx={{
+              width: { lg: 1000 },
+            }}
+          >
+            {BRANDS.map((val) => {
+              return (
+                <Grid size={{ xs: 12, sm: 4, md: 4, lg: 2 }} key={val.id}>
+                  <Stack direction={"row"} spacing={1}>
+                    <Image
+                      alt={val.title}
+                      src={val.src}
+                      width={22}
+                      height={22}
+                      style={{ width: "auto", height: "auto" }}
+                    />
+                    <Typography sx={{ fontSize: "18px" }}>
+                      {val.title}
+                    </Typography>
+                  </Stack>
+                </Grid>
+              );
+            })}
+          </Grid>
+        </Box>
+      </Container>
+    </Box>
   );
 }
